@@ -1,0 +1,44 @@
+主文件夹：
+
+- arm_robot_description 模型
+- arm_robot_driver 驱动
+- arm_robot_moveit 运动学
+- arm_robot_moveit_cmd 控制指令
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+arm_robot控制指令介绍
+
+使用说明：
+先启动rviz可视化界面
+ros2 launch arm_robot_moveit demo.launch.py
+
+再选择控制指令（每次只单独启用一个指令）
+
+控制指令介绍
+
+1.线性移动指令 
+服务启动
+ros2 run arm_robot_moveit_cmd movelinecmd
+
+服务调用
+ros2 service call /move_line_cmd arm_robot_moveit/srv/MoveLineCmd 
+-r
+--rate
+x:\ 0.0\^Jy:\ 0.0\^Jz:\ 0.0\^Jroll:\ 0.0\^Jpitch:\ 0.0\^Jyaw:\ 0.0\
+
+参考： 其中x y z roll pitch yaw 确定目标点位置
+ros2 service call /move_line_cmd arm_robot_moveit/srv/MoveLineCmd {"x: 0.2,y: 0.2, z: 0.2,roll: 0,pitch: 0,yaw: 0"}
+requester: making request: arm_robot_moveit.srv.MoveLineCmd_Request(x=0.2, y=0.2, z=0.2, roll=0.0, pitch=0.0, yaw=0.0)
+
+
+2.线性画圆指令（固定z高度）
+服务启动
+ros2 run arm_robot_moveit_cmd movecirclecmd
+
+服务调用
+ros2 service call /move_circle_cmd arm_robot_moveit/srv/MoveCircleCmd 
+-r
+--rate
+x:\ 0.0\^Jy:\ 0.0\^Jradius:\ 0.0\^Jz:\ 0.0\
+
+参考：其中 x y radius z指的是圆心坐标，半径，固定z高度
+ros2 service call /move_line_cmd arm_robot_moveit/srv/MoveLineCmd {"x: 0.2,y: 0.2,radious: 0.05,z: 0.2"}
